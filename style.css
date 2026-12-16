@@ -1,6 +1,11 @@
-/*----------------------------------------------------------------------------------------------------------------*/
-/*--------------------------------------------   ROOT STYLES  ----------------------------------------------------*/
-/*----------------------------------------------------------------------------------------------------------------*/
+/*-----------------------------------------------------*/
+/*------------------   ROOT STYLES  -------------------*/
+/*-----------------------------------------------------*/
+
+@font-face {
+    font-family:"Chicalo";
+    src: url(/assets/fonts/Chicalo.otf);
+}
 :root{
     --primary-color: #fd70ff;
     --primary-opacity:#fd70ff8a;
@@ -9,7 +14,8 @@
     --tertiary-color:#fff000;
     --tertiary-opacity:#ffee008e;
     --links-color:#ade2ba;
-    --primary-font:"Luckiest Guy", cursive;
+    --primary-font:"Chicalo";
+    --secondary-font:"Bpmf Huninn", serif;
 }
 
 html,body{
@@ -18,86 +24,16 @@ html,body{
     width:100%;
     height:100%;
     overflow-x: hidden;
-    
 }
-.order-now{
+
+.video{
+    object-fit: cover;
     position: fixed;
-    top:1vw;
-    right:1vw;
-    border-radius: 1vw;
-    background: var(--primary-color);
-    color: var(--tertiary-color);
-    font-family: var(--primary-font);
-    font-size: 2vw;
-    animation: glow 3s infinite;
-    z-index: 2;
-    a{
-        text-decoration: none;
-        color:var(--tertiary-color);
-        &:hover{
-            color:var(--links-color);
-        }
-    }
-}
-.instagram-profile{
-    position: relative;
-    padding:2vw;
-    margin: 0 auto;
-    width:95%;
-    height:256vh;
-    border-radius: 10vw;
-    border: none;
-    background: none;
-   
-}
-.game-btn{
-    position: fixed;
-    top:1vw;
-    left:1vw;
-    border-radius: 1vw;
-    background: var(--primary-color);
-    color: var(--tertiary-color);
-    font-family: var(--primary-font);
-    font-size: 2vw;
-    animation: glow 3s infinite;
-    z-index: 2;
-    a{
-        text-decoration: none;
-        color:var(--tertiary-color);
-        &:hover{
-            color:var(--links-color);
-        }
-    }
-}
-
-h1,h2,h3,h4,p{
-    font-family: var(--primary-font);
-}
-
-h1{
-    padding:1vw;
-    font-size: 8vw;
-    filter: drop-shadow(0 0 0.2rem #000000);
-}
-
-h2{
-    text-align: center;
-    color:var(--tertiary-color);
-    font-size:4vw;
-    margin:2vw;
-    filter: drop-shadow(0 0 0.2rem #000000);
-}
-h3{
-    text-align: center;
-    color:var(--tertiary-color);
-    letter-spacing: 0.2vw;
-    font-size:1.5vw;
-    margin:0vw;
-    filter: drop-shadow(0 0 0.2rem #000000); 
-}
-a{
-    color: var(--links-color);
-    filter: drop-shadow(0 0 0.2rem #000000);
+    z-index: -1;
+    width: 100%;
+    height:100%;
+    padding: 0;
+    margin:0;
 }
 
 .mask{
@@ -117,17 +53,94 @@ header{
     padding: 0;
 }
 
-.main-logo{
-    display: block;
-    margin: 5vw auto;
-    width: 60%;
-    height: 60%;
-    z-index: 1;
-    animation: glow 2s infinite;
+section{
+    border-radius: 5vw;
+    width: 80%;
+    padding-bottom: 2vw;
+    p{
+        color: var(--links-color);
+        filter: drop-shadow(0 0 0.2rem #000000); 
+        font-size: 2vw;
+        padding: 4vw;
+        text-align: center;
+    }
+
+    h1{
+        color: var(--links-color) ;
+        margin:0;
+        text-align: center;
+    }
+    margin:1vw auto;
+    background-image: linear-gradient(to right,var(--primary-opacity),var(--secondary-opacity));
+    /* animation:fadeup 3s;
+    timeline-trigger-name: --t;
+    timeline-trigger-source: view();
+    animation-trigger: --t play-once; */
 }
 
+h2,h3,h4,p{
+    font-family: var(--secondary-font);
+}
+
+h1{
+    letter-spacing: 1.8px;
+    padding:4vw 4vw 2vw 4vw;
+    font-size: 8vw;
+    filter: drop-shadow(0 0 0.2rem #000000);
+    font-family: var(--primary-font);
+}
+
+h2{
+    text-align: center;
+    color:var(--tertiary-color);
+    font-size:4vw;
+    margin:2vw;
+    filter: drop-shadow(0 0 0.2rem #000000);
+}
+
+h3{
+    text-align: center;
+    color:var(--tertiary-color);
+    letter-spacing: 0.2vw;
+    font-size:2vw;
+    margin:0vw;
+    filter: drop-shadow(0 0 0.2rem #000000); 
+}
+
+a{
+    color: var(--links-color);
+    filter: drop-shadow(0 0 0.2rem #000000);
+}
+
+p{
+    font-family: var(--secondary-font);
+}
+
+button{
+    border-radius: 1vw;
+    background: var(--primary-color);
+    color: var(--tertiary-color);
+    font-family: var(--primary-font);
+    font-size: 2vw;
+    height:fit-content;
+    z-index: 2;
+    a{
+        text-decoration: none;
+        color:var(--tertiary-color);
+        &:hover{
+            color:var(--links-color); 
+        }
+    }
+    &:hover{
+        animation: glow 3s forwards;
+    }
+}
+
+/*-----------------------------------------------------*/
+/*-------------------   NAVIGATION  -------------------*/
+/*-----------------------------------------------------*/
+
 .main-nav {
-    display: block;
     justify-content: center;
     align-items: center;
     height: fit-content;
@@ -136,7 +149,7 @@ header{
     border-color: var(--primary-color);
     border-radius: 2vw;
     margin: 2vw auto;
-    padding: 2vw;
+    padding: 2vw 1vw;
     z-index: 1;
     width:fit-content;
 }
@@ -145,7 +158,8 @@ header{
     color: #000000;
     background: var(--secondary-opacity);
     border: solid 0.3vw #000000;
-    width: auto;
+    width: fit-content;
+    height: fit-content;
     justify-content: center;
     text-align: center;
     text-decoration: none;
@@ -170,45 +184,125 @@ header{
     border: solid 0.3vw var(--links-color);
     filter: drop-shadow(0 0 0.2rem #000000);
 }
+
+/*-----------------------------------------------------*/
+/*-------------------   HOME PAGE  --------------------*/
+/*-----------------------------------------------------*/
+
+.game-btn{
+    position: fixed;
+    top:1vw;
+    left:1vw;
+    border-radius: 1vw;
+    background: var(--primary-color);
+    color: var(--tertiary-color);
+    font-family: var(--primary-font);
+    font-size: 2vw;
+    animation: glow 3s infinite;
+    z-index: 2;
+    height:fit-content;
+    a{
+        text-decoration: none;
+        color:var(--tertiary-color);
+        &:hover{
+            color:var(--links-color);
+        }
+    }
+}
+
+.order-now{
+    position: fixed;
+    top:1vw;
+    right:1vw;
+    border-radius: 1vw;
+    background: var(--primary-color);
+    color: var(--tertiary-color);
+    font-family: var(--primary-font);
+    font-size: 2vw;
+    height:fit-content;
+    animation: glow 3s infinite;
+    z-index: 2;
+    a{
+        text-decoration: none;
+        color:var(--tertiary-color);
+        &:hover{
+            color:var(--links-color);
+        }
+    }
+}
+
+.main-logo{
+    display: block;
+    margin: 5vw auto;
+    width: 60%;
+    height: 60%;
+    z-index: 1;
+    animation: glow 2s infinite;
+}
+
+.featured-menu-items{
+    padding:2vw;
+    display: grid;
+    grid-gap: 2vw;
+    grid-template-columns: repeat(auto-fill, minmax(30%, 1fr));
+}
+
+.featured-item-card{
+    p{
+        text-align: left;
+        padding:0;
+    }
+    border-radius: 2vw;
+    background-image: linear-gradient(to right,var(--primary-opacity),var(--secondary-opacity));
+    &:hover{
+        background-image: radial-gradient(var(--primary-opacity),var(--secondary-opacity));
+        img{
+            animation:glisen 0.4s;
+        }
+    }
+}
+
+.featured-item-image{
+    border-radius: 2vw 2vw 0 0;
+    background:var(--primary-color);
+    width:100%;
+    height:20vw;
+
+    img{
+        border-radius: 2vw 2vw 0 0;
+        display: block;
+        margin: 0 auto;
+        width:100%;
+        height:100%;
+    }
+}
+
+.featured-item-description{
+    padding:1vw;
+    h2{
+        font-size: 3.5vw;
+        padding:0;
+    }
+    button{
+        display: block;
+        margin:0 auto;
+    }
+}
+
 .welcome-section{
     border-radius: 5vw;
     width: 60%;
-    padding-bottom: 2vw;
     p{
         color: var(--links-color);
         filter: drop-shadow(0 0 0.2rem #000000); 
         font-size: 2vw;
-        margin:2vw;
-        padding:2vw;
+        padding:0 4vw;
         text-align: center;
     }
     h1{
-        color: var(--links-color) ;
-        margin:0;
-        text-align: center;
-    }
-    margin:1vw auto;
-    background-image: linear-gradient(to right,var(--primary-opacity),var(--secondary-opacity));
-    /* animation:fadeup 3s;
-    timeline-trigger-name: --t;
-    timeline-trigger-source: view();
-    animation-trigger: --t play-once; */
-}
-section{
-    border-radius: 5vw;
-    width: 80%;
-    padding-bottom: 2vw;
-    p{
         color: var(--links-color);
-        filter: drop-shadow(0 0 0.2rem #000000); 
-        font-size: 2vw;
-        margin:2vw;
-        padding:2vw;
-    }
-    h1{
-        color: var(--links-color) ;
-        margin:0;
         text-align: center;
+        padding:2vw;
     }
     margin:1vw auto;
     background-image: linear-gradient(to right,var(--primary-opacity),var(--secondary-opacity));
@@ -224,15 +318,19 @@ section{
     border-radius: 5vw;
     width: 90%;
 }
-.video{
-    object-fit: cover;
-    position: fixed;
-    z-index: -1;
-    width: 100%;
-    height:100%;
-    padding: 0;
-    margin:0;
+
+.instagram-profile{
+    position: relative;
+    padding:2vw;
+    margin: 0 auto;
+    width:95%;
+    height:256vh;
+    border-radius: 10vw;
+    border: none;
+    background: none;
 }
+
+
 .Link__A-sc-199c5d0d-0 fCHURo AuthorBlock__UsernameProfileLink-sc-dc100626-5 hcBNGv es-header-account-author-username-link {
     color: var(--tertiary-color);
 }
@@ -246,14 +344,13 @@ section{
     font-size: 5vw;
     letter-spacing: 0.5vw;
     color: var(--tertiary-color);
-
-    
 }
 
 footer {
   margin: 1vw auto;
+  justify-content: center;
   position: relative;
-  display:flex;
+  display:block;
   border-radius:5vw;
   background-image: linear-gradient(to right,var(--primary-opacity),var(--secondary-opacity));
   color:var(--primary-color);
@@ -261,7 +358,7 @@ footer {
 }
 
 .copyright{
-  margin:2vw;
+  margin:auto;
   color: var(--tertiary-color);
   font-family: var(--primary-font);
   text-align: center;
@@ -279,17 +376,22 @@ footer {
     width: fit-content;
     align-items: center;
     justify-content: center;
-    margin:auto 2vw;
+    padding:1vw;
+    margin:auto;
     display: block;
 
 }
 .badge{
     height:4vw;
 }
+
 .contact-info{
     display: block;
+    margin: auto;
+    padding:1vw;
     width:fit-content;
 }
+
 .socials {
  padding:0vw 0vw 0vw 1vw;
  display: flex;
@@ -313,13 +415,14 @@ footer {
   max-width: fit-content;
   z-index: 0;
 }
-/*----------------------------------------------------------------------------------------------------------------*/
-/*-------------------------------------------------   MENU -------------------------------------------------------*/
-/*----------------------------------------------------------------------------------------------------------------*/
+/*-----------------------------------------------------*/
+/*--------------------   MENU -------------------------*/
+/*-----------------------------------------------------*/
 .menu-section{
     width:95%;
     padding:2vw;
 }
+
 .menu-img{
     display: block;
     margin:1vw auto;
@@ -345,7 +448,9 @@ footer {
         vertical-align: middle;
         justify-content: center;
         line-height: 6vw;
+        font-size:1.5vw;
     }
+
     h4{
         visibility: hidden;
         color: var(--primary-color);
@@ -384,9 +489,10 @@ footer {
         }
     }
 }
-/*----------------------------------------------------------------------------------------------------------------*/
-/*-------------------------------------------------   ABOUT ------------------------------------------------------*/
-/*----------------------------------------------------------------------------------------------------------------*/
+
+/*-------------------------------------------*/
+/*----------------   ABOUT ------------------*/
+/*-------------------------------------------*/
 .google-map{
     display:block;
     width:90%;
@@ -396,9 +502,9 @@ footer {
 
 }
 
-/*----------------------------------------------------------------------------------------------------------------*/
-/*-------------------------------------------------   GAME -------------------------------------------------------*/
-/*----------------------------------------------------------------------------------------------------------------*/
+/*-------------------------------------------*/
+/*-------------   GAME ----------------------*/
+/*-------------------------------------------*/
 .article{
     position:relative;
     height:fit-content;
@@ -409,21 +515,25 @@ footer {
         margin:0vw auto;
         width: 70%;
         height: 100%;
+        h2{
+            font-family: var(--primary-font);
+            letter-spacing:4px;
+        }
 
     }
     h1{
-    text-align: center;
-    color:var(--tertiary-color);
-    font-size:5vw;
-    margin:2vw 2vw 2vw 2vw;
-    filter: drop-shadow(0 0 1rem var(--primary-color));
+        text-align: center;
+        color:var(--tertiary-color);
+        font-size:5vw;
+        margin:2vw 2vw 2vw 2vw;
+        filter: drop-shadow(0 0 1rem var(--primary-color));
     }
 
 }
 
-/*----------------------------------------------------------------------------------------------------------------*/
-/*--------------------------------------------   CONTACT FORM  ---------------------------------------------------*/
-/*----------------------------------------------------------------------------------------------------------------*/
+/*-------------------------------------------*/
+/*------------   CONTACT FORM  --------------*/
+/*-------------------------------------------*/
 .contact-section{
   margin-top: 50px;
   height:auto;
@@ -492,7 +602,10 @@ textarea,input{
   font-family: var(--primary-font);
 }
 
-/* SCREEN SIZES */
+/*-------------------------------------------*/
+/*-------------- SCREEN SIZES -------------- */
+/*-------------------------------------------*/
+
 @media screen and (max-width:600px){
 
     body,html,.mask,.video,header{
@@ -592,9 +705,9 @@ textarea,input{
 
     }
 }
-/*----------------------------------------------------------------------------------------------------------------*/
-/*--------------------------------------------   ANIMATIONS / DYNAMIC CONTENT  -----------------------------------*/
-/*----------------------------------------------------------------------------------------------------------------*/
+/*-------------------------------------------*/
+/*----   ANIMATIONS / DYNAMIC CONTENT  ------*/
+/*-------------------------------------------*/
 
 @keyframes glow {
   0% {
@@ -626,6 +739,22 @@ textarea,input{
         opacity:0;
     }
     100%{
+        opacity:1;
+    }
+}
+
+@keyframes glisen{
+    0%{
+        transform:scale(100%);
+        opacity:1;
+        
+    }
+    50%{
+        transform:scale(80%);
+        opacity:0.9;
+    }
+    100%{
+        transform:scale(100%);
         opacity:1;
     }
 }
