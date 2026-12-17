@@ -4,7 +4,7 @@
 
 @font-face {
     font-family:"Chicalo";
-    src: url(/assets/fonts/Chicalo.otf);
+    src: url(assets/fonts/Chicalo.otf);
 }
 :root{
     --primary-color: #fd70ff;
