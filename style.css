@@ -239,7 +239,9 @@ button{
     z-index: 1;
     animation: glow 2s infinite;
 }
-
+.featured-section{
+    width:90%;
+}
 .featured-menu-items{
     padding:2vw;
     display: grid;
@@ -291,7 +293,7 @@ button{
 
 .welcome-section{
     border-radius: 5vw;
-    width: 60%;
+    width: 90%;
     p{
         color: var(--links-color);
         filter: drop-shadow(0 0 0.2rem #000000); 
@@ -318,7 +320,9 @@ button{
     border-radius: 5vw;
     width: 90%;
 }
-
+.instagram-section{
+    width: 100%;
+}
 .instagram-profile{
     position: relative;
     padding:2vw;
@@ -354,7 +358,7 @@ footer {
   border-radius:5vw;
   background-image: linear-gradient(to right,var(--primary-opacity),var(--secondary-opacity));
   color:var(--primary-color);
-  width: 70%;
+  width: 90%;
 }
 
 .copyright{
@@ -611,17 +615,21 @@ textarea,input{
     body,html,.mask,.video,header{
         max-width:600px;
     }
+
     .order-now{
         font-size: 6vw;
         width: 25%;
     }
+
     .game-btn{
         font-size: 4vw;
         width: 20%;
     }
+
     .main-nav a{
         font-size: 5vw;
     }
+
     section,.welcome-section{
         margin: 2vw auto;
         padding: 4vw 0vw;
@@ -644,6 +652,36 @@ textarea,input{
      width: 85%;
      margin: auto;
 
+    }
+    .featured-menu-items{
+        padding:2vw;
+        display: grid;
+        grid-gap: 2vw;
+        grid-template-columns: repeat(auto-fill, minmax(50%, 1fr));
+    }
+    .featured-item-image{
+        border-radius: 2vw 2vw 0 0;
+        background:var(--primary-color);
+        width:100%;
+        height:50%;
+
+        img{
+            border-radius: 2vw 2vw 0 0;
+            display: block;
+            margin: 0 auto;
+            width:100%;
+            height:100%;
+        }
+    }
+    .featured-item-description{
+        p{
+            padding:2vw;
+        }
+    }
+    button{
+        font-size: 8vw;
+        height:fit-content;
+        width:fit-content;
     }
     .menu{
         width:100%;
